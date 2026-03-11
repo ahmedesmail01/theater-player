@@ -1,65 +1,114 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import TheaterPlayer from "@/components/theater/TheaterPlayer";
+import Playlist from "@/components/playlist/Playlist";
+
+const SAMPLE_VIDEOS = [
+  {
+    id: "1",
+    title: "The Midnight Orchestration",
+    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    thumbnail:
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=80&w=800",
+    duration: "10:34",
+  },
+  {
+    id: "2",
+    title: "Shadows of the Proscenium",
+    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    thumbnail:
+      "https://images.unsplash.com/photo-1503095396549-807759c4bc0e?auto=format&fit=crop&q=80&w=800",
+    duration: "12:15",
+  },
+  {
+    id: "3",
+    title: "Ethereal Performance",
+    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    thumbnail:
+      "https://images.unsplash.com/photo-1514302240736-b1fee5985889?auto=format&fit=crop&q=80&w=800",
+    duration: "08:45",
+  },
+  {
+    id: "4",
+    title: "Velvet Reflections",
+    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    thumbnail:
+      "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&q=80&w=800",
+    duration: "15:20",
+  },
+];
 
 export default function Home() {
+  const [currentVideo, setCurrentVideo] = useState(SAMPLE_VIDEOS[0]);
+
+  const handleNext = () => {
+    const currentIndex = SAMPLE_VIDEOS.findIndex(
+      (v) => v.id === currentVideo.id,
+    );
+    const nextIndex = (currentIndex + 1) % SAMPLE_VIDEOS.length;
+    setCurrentVideo(SAMPLE_VIDEOS[nextIndex]);
+  };
+
+  const handlePrev = () => {
+    const currentIndex = SAMPLE_VIDEOS.findIndex(
+      (v) => v.id === currentVideo.id,
+    );
+    const prevIndex =
+      (currentIndex - 1 + SAMPLE_VIDEOS.length) % SAMPLE_VIDEOS.length;
+    setCurrentVideo(SAMPLE_VIDEOS[prevIndex]);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-background text-foreground flex flex-col items-center py-12 px-4 lg:px-12">
+      {/* Header section */}
+      <div className="w-full max-w-7xl mb-12 text-center lg:text-left">
+        <h1 className="text-4xl lg:text-6xl font-black italic tracking-tighter text-gold mb-2 drop-shadow-lg">
+          THEATER PLAYER
+        </h1>
+        <p className="text-white/40 font-medium tracking-widest uppercase text-xs lg:text-sm">
+          Experience Cinema From The Comfort Of Your Screen
+        </p>
+      </div>
+
+      {/* Main Content: Player + Playlist */}
+      <div className="w-full max-w-7xl flex flex-col lg:flex-row gap-12 items-start">
+        <div className="flex-1 w-full order-1 lg:order-1">
+          <TheaterPlayer
+            currentVideo={currentVideo}
+            onNext={handleNext}
+            onPrev={handlePrev}
+          />
+
+          <div className="mt-8 p-6 glass rounded-2xl flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <h1 className="text-2xl font-bold tracking-tight text-white capitalize">
+                {currentVideo.title}
+              </h1>
+              <span className="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold border border-gold/20">
+                4K HDR
+              </span>
+            </div>
+            <p className="text-white/60 text-sm leading-relaxed max-w-3xl">
+              Immerse yourself in this stunning performance, captured with
+              high-fidelity acoustics and cinematic visuals. The theater
+              experience is reimagined for the digital age, bringing the magic
+              of the stage directly to you.
+            </p>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="w-full lg:w-auto order-2 lg:order-2">
+          <Playlist
+            videos={SAMPLE_VIDEOS}
+            currentVideoId={currentVideo.id}
+            onSelect={setCurrentVideo}
+          />
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Decorative Floor Reflection */}
+      <div className="fixed bottom-0 left-0 right-0 h-32 bg-linear-to-t from-gold/5 to-transparent pointer-events-none -z-10" />
+    </main>
   );
 }
